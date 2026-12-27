@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Pakki Tareekh — Marriage Hall Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#ffffff; --surface2:#faf6f3; --ink:#221417; --muted:#756468;
+  --line:#eadfd9; --maroon:#5c1220; --maroon2:#7a1a2c; --gold:#b98a1e; --gold2:#d9b45b;
+  --green:#177245; --green-bg:#e7f4ec; --amber:#9a6a00; --amber-bg:#fdf0d3;
+  --red:#b42318; --red-bg:#fdecea; --shadow:0 18px 45px rgba(60,18,28,.13);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#171013;--surface:#21171b;--surface2:#2a1d22;--ink:#f6ecec;--muted:#c4aeb2;
+  --line:#3d2a30;--maroon:#8e2438;--maroon2:#a52d44;--gold:#d9b45b;--gold2:#e8cc82;
+  --green:#5fce96;--green-bg:#173528;--amber:#f2c14e;--amber-bg:#3a2f12;
+  --red:#ff9a8f;--red-bg:#3d1c18;--shadow:0 18px 45px rgba(0,0,0,.45);}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select{font:inherit;min-height:44px}
+button{cursor:pointer}
+h1,h2,h3,.serif{font-family:Marcellus,Georgia,serif;font-weight:400;letter-spacing:.01em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+/* HERO */
+.hero{background:#2a0a12;color:#fff;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:0;max-width:1180px;margin:0 auto}
+.hero-copy{padding:52px 28px 46px 20px;display:flex;flex-direction:column;justify-content:center}
+.badge{display:inline-flex;align-self:flex-start;gap:8px;align-items:center;border:1px solid rgba(217,180,91,.55);
+  color:#e8cc82;border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.hero h1{font-size:clamp(44px,6vw,72px);line-height:1.02;margin:18px 0 6px}
+.hero h1 em{color:var(--gold2);font-style:normal}
+.hero .sub{font-size:clamp(16px,2vw,19px);line-height:1.55;color:#e9d8da;max-width:34rem;margin:10px 0 24px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:13px 20px;font-weight:800;font-size:15px;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn-gold{background:linear-gradient(135deg,#e0bc62,#b98a1e);color:#2a1a05}
+.btn-ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-maroon{background:var(--maroon);color:#fff;width:100%}
+.btn-soft{background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.hero-points{display:flex;gap:18px;flex-wrap:wrap;margin-top:26px;color:#e9d8da;font-size:13.5px;font-weight:600}
+.hero-points span::before{content:"✓ ";color:var(--gold2);font-weight:800}
+.hero-img{position:relative;min-height:420px}
+.hero-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 38%}
+.hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#2a0a12 0%,transparent 22%),linear-gradient(0deg,rgba(42,10,18,.55),transparent 45%)}
+.next-card{position:absolute;z-index:2;left:22px;right:22px;bottom:20px;background:rgba(255,255,255,.96);color:#221417;
+  border-radius:14px;padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.next-card small{display:block;color:#756468;font-weight:700;font-size:11.5px;letter-spacing:.07em;text-transform:uppercase}
+.next-card b{font-size:16px}
+.next-card .amt{text-align:right}.next-card .amt b{color:#5c1220}
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:-34px auto 0;position:relative;z-index:3}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.stat small{display:block;color:var(--muted);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.stat b{display:block;font-size:clamp(22px,3vw,30px);margin-top:6px}
+.stat p{margin:4px 0 0;color:var(--muted);font-size:13px}
+/* SECTIONS */
+section{padding:44px 0 8px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.sec-head h2{font-size:clamp(28px,4vw,40px);margin:0}
+.sec-head p{color:var(--muted);margin:6px 0 0;max-width:38rem;line-height:1.5}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 8px 28px rgba(60,18,28,.06)}
+/* CALENDAR */
+.cal-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.cal-top h3{font-size:24px;margin:0}
+.nav-btn{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-size:18px;font-weight:800}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:12.5px;font-weight:700;margin:12px 0}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:5px}
+.dow,.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dow span{text-align:center;color:var(--muted);font-size:11.5px;font-weight:800;letter-spacing:.05em;padding:4px 0}
+.day{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;min-height:58px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-weight:700;font-size:15px;padding:6px 2px}
+.day.empty{border:0;background:transparent}
+.day .dots{display:flex;gap:3px;min-height:7px}
+.day .dots i{width:7px;height:7px;border-radius:50%;display:block}
+.day.today{outline:2px solid var(--gold);outline-offset:-2px}
+.day.sel{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.day small{font-size:10px;font-weight:800;letter-spacing:.04em}
+.slots{margin-top:18px;border-top:1px dashed var(--line);padding-top:16px}
+.slots h4{margin:0 0 4px;font-size:16px}
+.slots p{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.slot-row{display:grid;grid-template-columns:110px 1fr 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.slot-row b{font-size:14px}
+.slot{border-radius:10px;border:1px solid var(--line);padding:10px 8px;font-size:13px;font-weight:800;text-align:center;background:var(--green-bg);color:var(--green)}
+.slot.booked{background:var(--red-bg);color:var(--red)}
+.slot.hold{background:var(--amber-bg);color:var(--amber)}
+/* FORM */
+form{display:grid;gap:12px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+label{display:block;font-size:13px;font-weight:800;margin-bottom:6px}
+label span{color:var(--muted);font-weight:600}
+input,select{width:100%;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);padding:11px 13px;font-size:15px}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{border:1px solid var(--line);background:var(--surface2);color:var(--muted);border-radius:12px;font-weight:800;padding:11px}
+.seg button.on{background:var(--maroon);color:#fff;border-color:var(--maroon)}
+.seg button.on.hold-on{background:var(--amber);border-color:var(--amber);color:#fff}
+.money-box{background:var(--surface2);border:1px dashed var(--gold);border-radius:14px;padding:14px 16px}
+.money-box div{display:flex;justify-content:space-between;padding:3px 0;font-size:14.5px}
+.money-box .due{font-size:17px;font-weight:800;color:var(--maroon);border-top:1px solid var(--line);margin-top:7px;padding-top:9px}
+@media(prefers-color-scheme:dark){.money-box .due{color:var(--gold2)}}
+.alert{display:none;border-radius:14px;padding:14px 16px;font-size:14.5px;line-height:1.5;font-weight:600}
+.alert.show{display:block}
+.alert.err{background:var(--red-bg);color:var(--red);border:1px solid currentColor}
+.alert.ok{background:var(--green-bg);color:var(--green);border:1px solid currentColor}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s ease 2}
+/* BOOKINGS */
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+.tools input{width:230px}
+.tools select{width:170px}
+.booking{display:grid;grid-template-columns:86px 1fr auto;gap:16px;align-items:center;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.date-chip{background:var(--maroon);color:#fff;border-radius:14px;text-align:center;padding:12px 6px}
+.date-chip b{display:block;font-size:26px;line-height:1}
+.date-chip small{font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#f0d9a8}
+.booking h3{margin:0 0 4px;font-size:19px}
+.meta{color:var(--muted);font-size:13.5px;line-height:1.55}
+.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px;margin-left:6px}
+.pill.pakki{background:var(--green-bg);color:var(--green)}
+.pill.hold{background:var(--amber-bg);color:var(--amber)}
+.pill.paid{background:var(--green);color:#fff}
+.bar{height:8px;background:var(--surface2);border:1px solid var(--line);border-radius:99px;overflow:hidden;margin:10px 0 6px;max-width:420px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:99px}
+.payline{font-size:13.5px;color:var(--muted)}
+.payline b{color:var(--ink)}
+.b-actions{display:flex;flex-direction:column;gap:8px;min-width:150px}
+.b-actions .btn{padding:10px 14px;font-size:14px}
+.btn-danger{background:transparent;color:var(--red);border:1px solid var(--line)}
+.btn-danger.confirm{background:var(--red);color:#fff;border-color:var(--red)}
+.empty-note{text-align:center;color:var(--muted);padding:34px 16px;border:1px dashed var(--line);border-radius:var(--radius)}
+/* PRICE */
+.price-band{background:#2a0a12;color:#fff;border-radius:22px;padding:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;margin:44px 0 54px}
+.price-band h2{font-size:clamp(28px,4vw,40px);margin:0 0 10px}
+.price-band p{color:#e9d8da;line-height:1.6;margin:0}
+.price-band ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;font-size:14.5px;font-weight:600}
+.price-band li::before{content:"✓ ";color:var(--gold2);font-weight:800}
+.price-card{background:rgba(255,255,255,.07);border:1px solid rgba(217,180,91,.5);border-radius:18px;padding:24px;align-self:center}
+.price-card small{color:#e8cc82;font-weight:800;letter-spacing:.07em;text-transform:uppercase;font-size:12px}
+.price-card b{display:block;font-size:42px;margin:8px 0 2px;font-family:Marcellus,serif;font-weight:400}
+.price-card p{font-size:14px}
+footer{padding:0 0 40px;color:var(--muted);font-size:13.5px;text-align:center;line-height:1.6}
+/* MODAL */
+.modal{position:fixed;inset:0;background:rgba(20,5,10,.62);display:none;align-items:flex-end;justify-content:center;z-index:50;padding:14px}
+.modal.show{display:flex}
+.sheet{background:var(--surface);color:var(--ink);border-radius:20px;max-width:480px;width:100%;max-height:92vh;overflow:auto;padding:22px}
+.slip{border:1.5px dashed var(--gold);border-radius:16px;padding:20px;background:var(--surface2)}
+.slip h3{text-align:center;font-size:26px;margin:0}
+.slip .hall{text-align:center;color:var(--muted);font-size:13px;margin:4px 0 14px}
+.slip table{width:100%;border-collapse:collapse;font-size:14.5px}
+.slip td{padding:6px 0;vertical-align:top}
+.slip td:last-child{text-align:right;font-weight:700}
+.slip tr.total td{border-top:1px solid var(--line);font-size:17px;padding-top:10px}
+.sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.pay-add{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:16px}
+.toast{position:fixed;left:50%;transform:translate(-50%,20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:#221417;color:#fff;border:1px solid var(--gold);border-radius:999px;padding:12px 20px;font-weight:700;font-size:14.5px;
+  opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:92vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr}
+  .hero-copy{padding:38px 20px 30px}
+  .hero-img{min-height:300px}
+  .hero-img::after{background:linear-gradient(0deg,rgba(42,10,18,.55),transparent 45%)}
+  .stats{grid-template-columns:1fr 1fr;margin-top:16px}
+  .grid{grid-template-columns:1fr}
+  .booking{grid-template-columns:70px 1fr}
+  .b-actions{grid-column:1/-1;flex-direction:row}
+  .b-actions .btn{flex:1}
+  .price-band{grid-template-columns:1fr;padding:26px 22px}
+  .tools input,.tools select{flex:1;width:auto;min-width:150px}
+}
+@media(max-width:480px){
+  .frow{grid-template-columns:1fr}
+  .day{min-height:50px;font-size:14px}
+  .slot-row{grid-template-columns:86px 1fr 1fr}
+  .price-band ul{grid-template-columns:1fr}
+  .sheet-actions{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="badge">Marriage Hall Booking System</span>
+      <h1>Pakki <em>Tareekh</em></h1>
+      <p class="sub">One date, one booking — pakki. Double booking is blocked automatically, biyana and baqaya stay clear, and every customer gets a clean receipt slip.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" href="#book">Book a date</a>
+        <a class="btn btn-ghost" href="#bookings">See bookings</a>
+      </div>
+      <div class="hero-points">
+        <span>Double-booking block</span><span>Biyana / baqaya hisaab</span><span>WhatsApp receipt slip</span>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="" alt="Decorated wedding stage with red and white flowers, gold seating and drapes in a marriage hall">
+      <div class="next-card" id="nextCard"></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <section id="book">
+    <div class="sec-head">
+      <div>
+        <h2>Calendar &amp; new booking</h2>
+        <p>Tap any date to see which hall and shift is free. Try booking the same hall, date and shift twice — the system will stop you.</p>
+      </div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="cal-top">
+          <button class="nav-btn" id="prevM" aria-label="Previous month">‹</button>
+          <h3 id="calTitle"></h3>
+          <button class="nav-btn" id="nextM" aria-label="Next month">›</button>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:var(--green)"></i>Pakki booking</span>
+          <span><i class="dot" style="background:var(--amber)"></i>On hold</span>
+          <span><i class="dot" style="background:var(--gold)"></i>Today</span>
+        </div>
+        <div class="dow"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+        <div class="cal" id="cal"></div>
+        <div class="slots" id="slots"></div>
+      </div>
+
+      <div class="card">
+        <h3 class="serif" style="font-size:24px;margin:0 0 16px">New booking</h3>
+        <form id="form" novalidate>
+          <div>
+            <label for="name">Customer name</label>
+            <input id="name" placeholder="e.g. Ahmed Raza" autocomplete="name">
+          </div>
+          <div class="frow">
+            <div>
+              <label for="phone">Mobile <span>(for receipt)</span></label>
+              <input id="phone" placeholder="03XX-XXXXXXX" inputmode="tel">
+            </div>
+            <div>
+              <label for="guests">Guests</label>
+              <input id="guests" type="number" min="1" value="500">
+            </div>
+          </div>
+          <div class="frow">
+            <div>
+              <label for="hall">Hall</label>
+              <select id="hall">
+                <option>Grand Hall</option><option>Crystal Hall</option><option>Grand Lawn</option>
+              </select>
+            </div>
+            <div>
+              <label for="event">Event</label>
+              <select id="event">
+                <option>Barat</option><option>Walima</option><option>Mehndi</option><option>Nikah</option><option>Birthday</option>
+              </select>
+            </div>
+          </div>
+          <div class="frow">
+            <div>
+              <label for="date">Date</label>
+              <input id="date" type="date">
+            </div>
+            <div>
+              <label>Shift</label>
+              <div class="seg" id="shiftSeg">
+                <button type="button" data-v="Day">Day</button>
+                <button type="button" data-v="Night" class="on">Night</button>
+              </div>
+            </div>
+          </div>
+          <div>
+            <label>Booking status</label>
+            <div class="seg" id="statusSeg">
+              <button type="button" data-v="Pakki" class="on">Pakki — confirmed</button>
+              <button type="button" data-v="Hold">Hold — tentative</button>
+            </div>
+          </div>
+          <div class="frow">
+            <div>
+              <label for="total">Total rent (Rs)</label>
+              <input id="total" type="number" min="0" step="5000" value="450000">
+            </div>
+            <div>
+              <label for="paid">Biyana received (Rs)</label>
+              <input id="paid" type="number" min="0" step="5000" value="150000">
+            </div>
+          </div>
+          <div class="money-box" id="moneyBox"></div>
+          <div class="alert err" id="alert" role="alert"></div>
+          <button class="btn btn-maroon" type="submit" id="submitBtn">Confirm booking</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="bookings">
+    <div class="sec-head">
+      <div>
+        <h2>All bookings</h2>
+        <p>Every pakki tareekh in one list — who paid, who still owes baqaya, and the receipt for each.</p>
+      </div>
+      <div class="tools">
+        <input id="search" placeholder="Search name or hall…" aria-label="Search bookings">
+        <select id="filter" aria-label="Filter bookings">
+          <option value="all">All bookings</option>
+          <option value="Pakki">Pakki only</option>
+          <option value="Hold">On hold</option>
+          <option value="due">Baqaya pending</option>
+          <option value="paid">Fully paid</option>
+        </select>
+      </div>
+    </div>
+    <div id="list"></div>
+  </section>
+
+  <div class="price-band">
+    <div>
+      <h2>Built for hall owners</h2>
+      <p>One double-booked Barat night costs more than this whole system. Pakki Tareekh replaces the register book — dates, biyana and baqaya, always clear on the owner's phone.</p>
+      <ul>
+        <li>Double-booking block</li>
+        <li>Day / night shifts, 3 halls</li>
+        <li>Biyana &amp; baqaya tracking</li>
+        <li>WhatsApp receipt slip</li>
+        <li>Hold dates with expiry</li>
+        <li>Owner dashboard</li>
+      </ul>
+    </div>
+    <div class="price-card">
+      <small>Owner plan</small>
+      <b>Rs 49,999</b>
+      <p>One-time setup for your hall. Your hall name, your halls, your rates — ready in days, not months.</p>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Pakki Tareekh — demo for <b>Royal Palm Marriage Hall</b> with sample bookings.<br>
+  Bookings made here stay on this screen for the demo.
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Booking receipt">
+  <div class="sheet">
+    <div class="slip" id="slip"></div>
+    <div class="pay-add">
+      <input id="payAmt" type="number" min="1" step="1000" placeholder="Add payment received (Rs)">
+      <button class="btn btn-soft" id="payBtn">Record payment</button>
+    </div>
+    <div class="sheet-actions">
+      <button class="btn btn-gold" id="copyBtn">Copy WhatsApp slip</button>
+      <button class="btn btn-soft" id="closeBtn">Close</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var HALLS=["Grand Hall","Crystal Hall","Grand Lawn"];
+var bookings=[
+ {id:"PT-1046",name:"Zainab Ali",phone:"0300-0000000",hall:"Grand Hall",event:"Barat",date:"2026-12-31",shift:"Night",guests:800,total:550000,paid:200000,status:"Pakki"},
+ {id:"PT-1041",name:"Ahmed Raza",phone:"0321-0000000",hall:"Grand Hall",event:"Barat",date:"2027-01-09",shift:"Night",guests:650,total:450000,paid:150000,status:"Pakki"},
+ {id:"PT-1042",name:"Fatima Noor",phone:"0333-0000000",hall:"Crystal Hall",event:"Walima",date:"2027-01-09",shift:"Night",guests:400,total:320000,paid:100000,status:"Pakki"},
+ {id:"PT-1043",name:"Bilal Hussain",phone:"0345-0000000",hall:"Grand Lawn",event:"Mehndi",date:"2027-01-16",shift:"Night",guests:500,total:280000,paid:50000,status:"Hold"},
+ {id:"PT-1044",name:"Ayesha Khan",phone:"0301-0000000",hall:"Grand Hall",event:"Walima",date:"2027-01-23",shift:"Night",guests:700,total:500000,paid:500000,status:"Pakki"},
+ {id:"PT-1045",name:"Usman Tariq",phone:"0312-0000000",hall:"Crystal Hall",event:"Nikah",date:"2027-01-30",shift:"Day",guests:250,total:180000,paid:60000,status:"Pakki"},
+ {id:"PT-1047",name:"Hassan Sheikh",phone:"0322-0000000",hall:"Grand Lawn",event:"Barat",date:"2027-02-06",shift:"Night",guests:600,total:380000,paid:120000,status:"Pakki"}
+];
+var nextId=1048;
+var viewY=2027, viewM=0; /* January 2027 */
+var selDate="2027-01-09";
+var shift="Night", status="Pakki", receiptId=null;
+
+function $(id){return document.getElementById(id)}
+function rs(n){return "Rs "+Number(n||0).toLocaleString("en-IN")}
+function fmtDate(ds){
+  var d=new Date(ds+"T12:00:00");
+  return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},3200)}
+function conflict(hall,date,sh,ignoreId){
+  return bookings.find(function(b){return b.id!==ignoreId&&b.hall===hall&&b.date===date&&b.shift===sh});
+}
+
+/* ---- stats + next booking ---- */
+function renderStats(){
+  var pakki=bookings.filter(function(b){return b.status==="Pakki"});
+  var collected=bookings.reduce(function(s,b){return s+b.paid},0);
+  var due=bookings.reduce(function(s,b){return s+(b.total-b.paid)},0);
+  var holds=bookings.filter(function(b){return b.status==="Hold"}).length;
+  $("stats").innerHTML=
+    stat("Pakki bookings",pakki.length,"confirmed dates locked")+
+    stat("Biyana collected",rs(collected),"received so far")+
+    stat("Baqaya pending",rs(due),"still to collect")+
+    stat("On hold",holds,holds===1?"tentative date":"tentative dates");
+  var upcoming=bookings.slice().sort(function(a,b){return a.date<b.date?-1:1})[0];
+  if(upcoming){
+    $("nextCard").innerHTML="<div><small>Next event</small><b>"+esc(upcoming.event)+" — "+esc(upcoming.name)+"</b><br>"+
+      "<span style='color:#756468;font-size:13.5px'>"+fmtDate(upcoming.date)+" · "+upcoming.shift+" · "+esc(upcoming.hall)+"</span></div>"+
+      "<div class='amt'><small>Baqaya</small><b>"+rs(upcoming.total-upcoming.paid)+"</b></div>";
+  }
+  function stat(l,v,p){return "<div class='stat'><small>"+l+"</small><b>"+v+"</b><p>"+p+"</p></div>"}
+}
+
+/* ---- calendar ---- */
+function renderCal(){
+  var names=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  $("calTitle").textContent=names[viewM]+" "+viewY;
+  var first=new Date(viewY,viewM,1);
+  var lead=(first.getDay()+6)%7; /* Monday first */
+  var days=new Date(viewY,viewM+1,0).getDate();
+  var today=new Date(); var todayStr=today.getFullYear()+"-"+pad(today.getMonth()+1)+"-"+pad(today.getDate());
+  var html="";
+  for(var i=0;i<lead;i++) html+="<span class='day empty'></span>";
+  for(var d=1;d<=days;d++){
+    var ds=viewY+"-"+pad(viewM+1)+"-"+pad(d);
+    var dayBookings=bookings.filter(function(b){return b.date===ds});
+    var dots=dayBookings.map(function(b){
+      return "<i style='background:"+(b.status==="Hold"?"var(--amber)":"var(--green)")+"'></i>"}).join("");
+    var cls="day"+(ds===selDate?" sel":"")+(ds===todayStr?" today":"");
+    html+="<button type='button' class='"+cls+"' data-date='"+ds+"' aria-label='"+fmtDate(ds)+"'>"+d+
+      "<span class='dots'>"+dots+"</span>"+(dayBookings.length?"<small>"+dayBookings.length+" booked</small>":"")+"</button>";
+  }
+  $("cal").innerHTML=html;
+  Array.prototype.forEach.call($("cal").querySelectorAll(".day[data-date]"),function(el){
+    el.addEventListener("click",function(){selectDate(el.getAttribute("data-date"))});
+  });
+  renderSlots();
+}
+function pad(n){return (n<10?"0":"")+n}
+function selectDate(ds){
+  selDate=ds; $("date").value=ds;
+  var d=new Date(ds+"T12:00:00");
+  if(d.getFullYear()!==viewY||d.getMonth()!==viewM){viewY=d.getFullYear();viewM=d.getMonth()}
+  renderCal(); hideAlert();
+}
+function renderSlots(){
+  var html="<h4>"+fmtDate(selDate)+"</h4><p>Tap a free slot to fill the booking form.</p>";
+  HALLS.forEach(function(hall){
+    html+="<div class='slot-row'><b>"+hall+"</b>";
+    ["Day","Night"].forEach(function(sh){
+      var b=conflict(hall,selDate,sh);
+      if(b){
+        html+="<button type='button' class='slot "+(b.status==="Hold"?"hold":"booked")+"' data-hall='"+hall+"' data-shift='"+sh+"'>"+
+          sh+" · "+(b.status==="Hold"?"Hold":"Booked")+"<br><span style='font-weight:600;font-size:11.5px'>"+esc(b.name)+"</span></button>";
+      }else{
+        html+="<button type='button' class='slot' data-hall='"+hall+"' data-shift='"+sh+"'>"+sh+" · Free</button>";
+      }
+    });
+    html+="</div>";
+  });
+  $("slots").innerHTML=html;
+  Array.prototype.forEach.call($("slots").querySelectorAll(".slot"),function(el){
+    el.addEventListener("click",function(){
+      $("hall").value=el.getAttribute("data-hall");
+      setSeg("shiftSeg",el.getAttribute("data-shift"));
+      $("date").value=selDate;
+      document.querySelector(".grid .card:last-child").scrollIntoView({behavior:"smooth",block:"center"});
+      var b=conflict($("hall").value,selDate,shift);
+      if(b) showAlert("err","<b>"+esc(b.hall)+" — "+fmtDate(b.date)+" ("+b.shift+")</b> is already "+(b.status==="Hold"?"on hold for":"booked by")+" <b>"+esc(b.name)+"</b>. Pick the other shift or another hall.");
+      else hideAlert();
+    });
+  });
+}
+$("prevM").addEventListener("click",function(){viewM--;if(viewM<0){viewM=11;viewY--}renderCal()});
+$("nextM").addEventListener("click",function(){viewM++;if(viewM>11){viewM=0;viewY++}renderCal()});
+
+/* ---- form ---- */
+function setSeg(id,val){
+  Array.prototype.forEach.call($(id).querySelectorAll("button"),function(b){
+    var on=b.getAttribute("data-v")===val;
+    b.classList.toggle("on",on);
+    b.classList.toggle("hold-on",on&&val==="Hold");
+  });
+  if(id==="shiftSeg") shift=val; else status=val;
+}
+["shiftSeg","statusSeg"].forEach(function(id){
+  Array.prototype.forEach.call($(id).querySelectorAll("button"),function(b){
+    b.addEventListener("click",function(){setSeg(id,b.getAttribute("data-v"));hideAlert()});
+  });
+});
+function money(){
+  var total=Math.max(0,Number($("total").value)||0), paid=Math.max(0,Number($("paid").value)||0);
+  $("moneyBox").innerHTML=
+    "<div><span>Total rent</span><b>"+rs(total)+"</b></div>"+
+    "<div><span>Biyana received</span><b>"+rs(paid)+"</b></div>"+
+    "<div class='due'><span>Baqaya due</span><span>"+rs(Math.max(0,total-paid))+"</span></div>"+
+    (paid>total?"<div style='color:var(--red);font-weight:700'>Biyana is more than the total rent.</div>":"");
+}
+["total","paid"].forEach(function(id){$(id).addEventListener("input",money)});
+$("date").addEventListener("change",function(){if($("date").value)selectDate($("date").value)});
+function showAlert(kind,html){
+  var a=$("alert");a.className="alert show "+kind;a.innerHTML=html;
+  if(kind==="err"){a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake")}
+}
+function hideAlert(){$("alert").className="alert"}
+
+$("form").addEventListener("submit",function(e){
+  e.preventDefault();
+  var name=$("name").value.trim(), hall=$("hall").value, date=$("date").value;
+  var total=Number($("total").value)||0, paid=Number($("paid").value)||0;
+  if(!name){showAlert("err","Please enter the customer name.");$("name").focus();return}
+  if(!date){showAlert("err","Please pick a date from the calendar.");return}
+  if(total<=0){showAlert("err","Total rent must be more than zero.");return}
+  if(paid>total){showAlert("err","Biyana ("+rs(paid)+") cannot be more than the total rent ("+rs(total)+").");return}
+  var b=conflict(hall,date,shift);
+  if(b){
+    showAlert("err","<b>Double booking blocked.</b> "+esc(hall)+" on "+fmtDate(date)+" ("+shift+") is already "+
+      (b.status==="Hold"?"on hold for":"pakki-booked by")+" <b>"+esc(b.name)+"</b> ("+b.id+"). "+
+      "Try the "+(shift==="Night"?"Day":"Night")+" shift or another hall — the calendar shows what is free.");
+    return;
+  }
+  var nb={id:"PT-"+(nextId++),name:name,phone:$("phone").value.trim()||"—",hall:hall,
+    event:$("event").value,date:date,shift:shift,guests:Number($("guests").value)||0,
+    total:total,paid:paid,status:status};
+  bookings.push(nb);
+  showAlert("ok","<b>"+(status==="Pakki"?"Pakki tareekh locked":"Date held")+" — "+nb.id+".</b> "+
+    esc(hall)+", "+fmtDate(date)+" ("+shift+"). Baqaya: <b>"+rs(total-paid)+"</b>.");
+  $("name").value="";$("phone").value="";
+  renderAll(); openReceipt(nb.id);
+  toast("Booking "+nb.id+" confirmed");
+});
+
+/* ---- bookings list ---- */
+function renderList(){
+  var q=$("search").value.trim().toLowerCase(), f=$("filter").value;
+  var rows=bookings.slice().sort(function(a,b){return a.date<b.date?-1:a.date>b.date?1:0})
+    .filter(function(b){
+      if(q && (b.name+" "+b.hall+" "+b.event+" "+b.id).toLowerCase().indexOf(q)<0) return false;
+      if(f==="Pakki"&&b.status!=="Pakki")return false;
+      if(f==="Hold"&&b.status!=="Hold")return false;
+      if(f==="due"&&b.total-b.paid<=0)return false;
+      if(f==="paid"&&b.total-b.paid>0)return false;
+      return true;
+    });
+  if(!rows.length){$("list").innerHTML="<div class='empty-note'>No bookings match. Try another search or filter.</div>";return}
+  $("list").innerHTML=rows.map(function(b){
+    var d=new Date(b.date+"T12:00:00");
+    var pct=b.total?Math.round(b.paid/b.total*100):0;
+    var due=b.total-b.paid;
+    return "<article class='booking'>"+
+      "<div class='date-chip'><b>"+d.getDate()+"</b><small>"+d.toLocaleDateString("en-GB",{month:"short"})+" "+d.getFullYear()+"</small></div>"+
+      "<div><h3>"+esc(b.name)+
+        "<span class='pill "+(b.status==="Hold"?"hold":"pakki")+"'>"+b.status+"</span>"+
+        (due<=0?"<span class='pill paid'>Fully paid</span>":"")+"</h3>"+
+        "<div class='meta'>"+esc(b.event)+" · "+esc(b.hall)+" · "+fmtDate(b.date)+" · "+b.shift+" shift · "+b.guests+" guests · "+b.id+"</div>"+
+        "<div class='bar'><i style='width:"+pct+"%'></i></div>"+
+        "<div class='payline'>Total <b>"+rs(b.total)+"</b> · Biyana paid <b>"+rs(b.paid)+"</b> ("+pct+"%) · Baqaya <b>"+rs(due)+"</b></div></div>"+
+      "<div class='b-actions'>"+
+        "<button class='btn btn-soft' data-receipt='"+b.id+"'>Receipt slip</button>"+
+        "<button class='btn btn-danger' data-cancel='"+b.id+"'>Cancel booking</button>"+
+      "</div></article>";
+  }).join("");
+  Array.prototype.forEach.call($("list").querySelectorAll("[data-receipt]"),function(el){
+    el.addEventListener("click",function(){openReceipt(el.getAttribute("data-receipt"))});
+  });
+  Array.prototype.forEach.call($("list").querySelectorAll("[data-cancel]"),function(el){
+    el.addEventListener("click",function(){
+      if(!el.classList.contains("confirm")){
+        el.classList.add("confirm");el.textContent="Tap again to cancel";
+        setTimeout(function(){el.classList.remove("confirm");el.textContent="Cancel booking"},3500);
+        return;
+      }
+      var id=el.getAttribute("data-cancel");
+      bookings=bookings.filter(function(b){return b.id!==id});
+      renderAll();toast("Booking "+id+" cancelled — date is free again");
+    });
+  });
+}
+$("search").addEventListener("input",renderList);
+$("filter").addEventListener("change",renderList);
+
+/* ---- receipt ---- */
+function openReceipt(id){
+  var b=bookings.find(function(x){return x.id===id}); if(!b)return;
+  receiptId=id;
+  $("slip").innerHTML=
+    "<h3>Pakki Tareekh</h3><div class='hall'>Royal Palm Marriage Hall · Booking receipt "+b.id+"</div>"+
+    "<table>"+
+    row("Customer",esc(b.name))+row("Mobile",esc(b.phone))+
+    row("Event",esc(b.event)+" · "+b.guests+" guests")+
+    row("Hall",esc(b.hall))+row("Date",fmtDate(b.date))+
+    row("Shift",b.shift)+row("Status",b.status==="Pakki"?"Pakki — confirmed":"On hold")+
+    row("Total rent",rs(b.total))+row("Biyana received",rs(b.paid))+
+    "<tr class='total'><td>Baqaya due</td><td>"+rs(b.total-b.paid)+"</td></tr></table>"+
+    "<p style='text-align:center;color:var(--muted);font-size:12.5px;margin:14px 0 0'>Please bring this slip on the event day. Baqaya is payable before the event starts.</p>";
+  $("payAmt").value="";
+  $("modal").classList.add("show");
+  function row(k,v){return "<tr><td style='color:var(--muted)'>"+k+"</td><td>"+v+"</td></tr>"}
+}
+$("closeBtn").addEventListener("click",function(){$("modal").classList.remove("show")});
+$("modal").addEventListener("click",function(e){if(e.target===$("modal"))$("modal").classList.remove("show")});
+$("copyBtn").addEventListener("click",function(){
+  var b=bookings.find(function(x){return x.id===receiptId}); if(!b)return;
+  var text="*Pakki Tareekh — Royal Palm Marriage Hall*\nBooking "+b.id+" ("+(b.status==="Pakki"?"Pakki confirmed":"On hold")+")\n"+
+    "Name: "+b.name+"\nEvent: "+b.event+" · "+b.guests+" guests\nHall: "+b.hall+
+    "\nDate: "+fmtDate(b.date)+" ("+b.shift+" shift)\nTotal rent: "+rs(b.total)+
+    "\nBiyana received: "+rs(b.paid)+"\n*Baqaya due: "+rs(b.total-b.paid)+"*\nPlease bring this slip on the event day.";
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){toast("WhatsApp slip copied — paste it to the customer")},
+      function(){toast("Copy failed — screenshot the slip instead")});
+  }else toast("Copy not available here — screenshot the slip instead");
+});
+$("payBtn").addEventListener("click",function(){
+  var b=bookings.find(function(x){return x.id===receiptId}); if(!b)return;
+  var amt=Number($("payAmt").value)||0;
+  if(amt<=0){toast("Enter the payment amount first");return}
+  if(b.paid+amt>b.total){toast("That is more than the baqaya ("+rs(b.total-b.paid)+")");return}
+  b.paid+=amt;
+  if(b.status==="Hold") b.status="Pakki";
+  renderAll();openReceipt(b.id);
+  toast(rs(amt)+" recorded — baqaya now "+rs(b.total-b.paid));
+});
+
+function renderAll(){renderStats();renderCal();renderList()}
+$("date").value=selDate;
+money();renderAll();
+</script>
+</body>
+</html>
